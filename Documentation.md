@@ -188,7 +188,6 @@ The project uses the following branch naming conventions:
 
 - `main` - The main branch. This branch is protected and requires a pull request to be merged.
 - `feature/issue_number-issue-title-in-kebab-case` - A branch for a new feature.
-- `docs/...` - A branch for documentation.
 - `fix/...` - A branch for a bug fix.
 - `refactor/...` - A branch for refactoring.
 - `chore/...` - A branch for miscellaneous tasks.
