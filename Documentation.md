@@ -15,7 +15,7 @@ Install dependencies:
 
 ```bash
 # Navigate to the project root
-cd ./etdagen-v2
+cd ./etdagen
 
 # Install dependencies
 pnpm install
