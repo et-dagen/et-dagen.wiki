@@ -127,3 +127,13 @@ All methods with the exception of `GET` is restricted to system administrators.
   userType: undefined | 'company' | 'admin'
 }
 ```
+
+# Writing Documentation
+## Documentation Standards
+To maintain consistency and ease of understanding, we follow the following documentation standards:
+
+1. Use Markdown: Write documentation using Markdown syntax for easy readability and portability.
+2. Use headings: Structure your documentation using headings and subheadings.
+3. Provide examples: Include code snippets and examples to demonstrate the usage of different features.
+4. Add diagrams and images: Use visual aids to clarify complex concepts or workflows.
+5. Update regularly: Keep the documentation up to date as the project evolves.
