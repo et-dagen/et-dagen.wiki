@@ -1,16 +1,14 @@
-# /api
-
-## Overview
+# Overview
 The etdagen.no API enables the visitor, as well as the website administrators to access information about events, companies and more. Administrators will also have the ability of modifying user data, event details and company descriptions.
 
-## /code
+# /code
 The `/api/code` API endpoint has the purpose of handling unique codes that connects new users to a registered company upon registration. In the registration form, visitors are able to register their user as a company user, instead of the default user type. This requires the unique code that must be supplied by a website administrator. When a correct company code is entered, the API automatically associates the user with it's company.
 
 The endpoints for creating and deleting codes are only available to system administrators.
 
-## /company
+# /company
 
 
-## /event
+# /event
 
-## /user
+# /user
