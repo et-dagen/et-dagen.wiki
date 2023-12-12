@@ -212,20 +212,6 @@ The project uses the following branch naming conventions:
 
 
 
-
-## Deployment
-
-_To be improved._
-
-
-
-
-## Testing
-
-_To be improved._
-
-
-
 ## Wiki Documentation
 To maintain consistency and ease of understanding, we follow the following documentation standards:
 
