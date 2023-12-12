@@ -1,13 +1,66 @@
 # Getting Started!
 ## Pre-requisites
+- [Node.js](https://nodejs.org/en/) (v16.11.0 or higher)
+- [pnpm](https://pnpm.io/) (v8.10.4 or higher)
+
+
 
 ## Installation
+Clone the repository using SSH:
+```bash
+git clone
+```
+
+Install dependencies:
+
+```bash
+# Navigate to the project root
+cd ./etdagen-v2
+
+# Install dependencies
+pnpm install
+```
+
+
 
 ## Setting up environments
+Create a `.env` and a `firebase-admin.key.json` file in the project root by copying the .env.example and firebase-admin.key.json.example files:
+
+```bash
+cp .env.example .env
+cp firebase-admin.key.json.example firebase-admin.key.json
+```
+
+Replace `xxxxx` in the `.env` file with the correct database value.
+
+Add missing environment variables to the `.env` file and Firebase admin SDK credentials, provided by the project manager.
+
+
 
 ## Running the development server
+Start the development server on `http://localhost:3000`
+
+```bash
+pnpm dev
+```
+
+
 
 ## Deployment
+Build the application for production:
+
+```bash
+pnpm build
+```
+
+Locally preview production build:
+
+```bash
+pnpm preview
+```
+
+Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+
 
 # API
 The etdagen.no API enables the visitor, as well as the website administrators to access information about events, companies and more. Administrators will also have the ability of modifying user data, event details and company descriptions.
