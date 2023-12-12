@@ -47,17 +47,7 @@ pnpm dev
 
 
 ## Deployment
-Build the application for production:
-
-```bash
-pnpm build
-```
-
-Locally preview production build:
-
-```bash
-pnpm preview
-```
+_**COMMING SOON!** Automatic deployment to Digital Ocean app when merging into `main` branch._
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
 
