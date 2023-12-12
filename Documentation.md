@@ -16,7 +16,8 @@ All methods with the exception of GET is restricted to system administrators.
 ## /api/user
 
 # Models
-## Company
+## Database
+### Company
 ```ts
 {
   logo: string,
@@ -26,7 +27,7 @@ All methods with the exception of GET is restricted to system administrators.
 }
 ```
 
-## Event
+### Event
 ```ts
 {
   attendants: {
@@ -47,7 +48,7 @@ All methods with the exception of GET is restricted to system administrators.
 }
 ```
 
-## Registration Code
+### Registration Code
 ```ts
 {
   code: string,
@@ -55,13 +56,13 @@ All methods with the exception of GET is restricted to system administrators.
 }
 ```
 
-## Study Programme
+### Study Programme
 {
   name: string,
   type: 'integrated' | 'master' | 'bachelor',
 }
 
-## User
+### User
 ```ts
 {
   currentYear: number, // Ranging 1 to 5
