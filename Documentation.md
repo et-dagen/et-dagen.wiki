@@ -19,10 +19,10 @@ All methods with the exception of GET is restricted to system administrators.
 ## Company
 ```ts
 {
-  logo: string
-  name: string
-  type: 'main-partner' | 'partner' | 'sponsor'
-  website: string
+  logo: string,
+  name: string,
+  type: 'main-partner' | 'partner' | 'sponsor',
+  website: string,
 }
 ```
 
@@ -32,17 +32,17 @@ All methods with the exception of GET is restricted to system administrators.
   attendants: {
     key: string // UserUID
   },
-  capacity: string // 'null' for unlimited capacity
-  companyUID: string
+  capacity: string, // 'null' for unlimited capacity
+  companyUID: string,
   date: {
     end: string // ISO 8601
     start: string // ISO 8601
-  }
-  description: string
+  },
+  description: string,
   location: {
     map: string // URL to Mazemap or Google Maps
     name: string
-  }
+  },
   title: string
 }
 ```
