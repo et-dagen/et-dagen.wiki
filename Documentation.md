@@ -57,10 +57,12 @@ All methods with the exception of GET is restricted to system administrators.
 ```
 
 ### Study Programme
+```ts
 {
   name: string,
   type: 'integrated' | 'master' | 'bachelor',
 }
+```
 
 ### User
 ```ts
