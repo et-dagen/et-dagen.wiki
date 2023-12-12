@@ -18,15 +18,34 @@ All methods with the exception of GET is restricted to system administrators.
 # Database Models
 ## Company
 ```ts
-interface Company {
+{
   logo: string
   name: string
-  type: 'main-partner' | 'partner¨' | 'sponsor'
+  type: 'main-partner' | 'partner' | 'sponsor'
   website: string
 }
 ```
 
 ## Event
+```ts
+{
+  attendants: {
+    key: string // UserUID
+  },
+  capacity: string // 'null' for unlimited capacity
+  companyUID: string
+  date: {
+    end: string // ISO 8601
+    start: string // ISO 8601
+  }
+  description: string
+  location: {
+    map: string // URL to Mazemap or Google Maps
+    name: string
+  }
+  title: string
+}
+```
 
 ## Registration Code
 
