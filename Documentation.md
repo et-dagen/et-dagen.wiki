@@ -35,12 +35,12 @@ All methods with the exception of GET is restricted to system administrators.
   capacity: string, // 'null' for unlimited capacity
   companyUID: string,
   date: {
-    end: string // ISO 8601
+    end: string, // ISO 8601
     start: string // ISO 8601
   },
   description: string,
   location: {
-    map: string // URL to Mazemap or Google Maps
+    map: string, // URL to Mazemap or Google Maps
     name: string
   },
   title: string
@@ -48,8 +48,25 @@ All methods with the exception of GET is restricted to system administrators.
 ```
 
 ## Registration Code
+```ts
+{
+  code: string,
+  companyUID: string
+}
+```
 
 ## Study Programme
+{
+  name: string,
+  type: 'integrated' | 'master' | 'bachelor',
+}
 
 ## User
-***
+```ts
+{
+  currentYear: number, // Ranging 1 to 5
+  studyProgramme: string,
+  updated: number, // UNIX timestamp
+  userType: undefined | 'company' | 'admin'
+}
+```
