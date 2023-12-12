@@ -1,3 +1,14 @@
+# Getting Started!
+## Pre-requisites
+
+## Installation
+
+## Setting up environments
+
+## Running the development server
+
+## Deployment
+
 # API
 The etdagen.no API enables the visitor, as well as the website administrators to access information about events, companies and more. Administrators will also have the ability of modifying user data, event details and company descriptions.
 
