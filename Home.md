@@ -19,18 +19,6 @@ Here are some additional technologies you can consider adding to your tech stack
 - Storybook: A tool for developing UI components in isolation.
 - Docker: Containerization platform for packaging and deploying applications.
 
-## Documentation Standards
-To maintain consistency and ease of understanding, we follow the following documentation standards:
-
-1. Use Markdown: Write documentation using Markdown syntax for easy readability and portability.
-2. Use headings: Structure your documentation using headings and subheadings.
-3. Provide examples: Include code snippets and examples to demonstrate the usage of different features.
-4. Add diagrams and images: Use visual aids to clarify complex concepts or workflows.
-5. Update regularly: Keep the documentation up to date as the project evolves.
-
-## Documentation Location
-To ensure accessibility and collaboration, we recommend creating a dedicated `docs` directory within your project repository. You can store all project-related documentation, including user guides, developer guides, and API references, within this directory.
-
 ## Beginner Guides
 To help newcomers to web development get started, we have prepared the following beginner guides:
 
