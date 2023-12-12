@@ -182,7 +182,7 @@ When the pull request is approved, merge it into the `main` branch and close the
 
 ### Branches
 
-_NB! All branches created working on issues should be branched off of `main`._
+_NB! All branches created working on issues should be branched off of `dev`._
 
 The project uses the following branch naming conventions:
 
