@@ -1,4 +1,4 @@
-# Welcome to the Elsys Carrier Fair Website
+# Welcome to the MTELSYS Carrier Fair Website
 
 ## Overview
 This website is designed for the carrier fair organized by the electronics students at MTELSYS, NTNU, Trondheim. It provides information about the fair, participating companies, and allows students to interact with the event.
