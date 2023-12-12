@@ -10,7 +10,7 @@ The website is built using the following technologies:
 - Husky Pre-Commits with ESLint and Prettier: Ensures code quality and consistent formatting.
 - DigitalOcean: The project is hosted on DigitalOcean.com, providing scalability and reliability.
 
-## Additional Technologie Suggestions
+## Additional Technology Suggestions
 Here are some additional technologies you can consider adding to your tech stack:
 
 - Axios: A promise-based HTTP client for making API requests.
