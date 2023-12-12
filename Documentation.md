@@ -9,7 +9,7 @@ The endpoints for creating and deleting codes are only available to system admin
 ## /api/company
 The `/api/company` endpoint serves the purpose of handling administration of companies. In addition, the universally available `GET` method, allows a visitor to fetch all companies who either is a partner or sponsor of E&T-dagene.
 
-All methods with the exception of GET is restricted to system administrators.
+All methods with the exception of `GET` is restricted to system administrators.
 
 ## /api/event
 
