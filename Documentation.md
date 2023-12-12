@@ -129,7 +129,7 @@ All methods with the exception of `GET` is restricted to system administrators.
 ```
 
 # Writing Documentation
-## Documentation Standards
+## Wiki Documentation Standards
 To maintain consistency and ease of understanding, we follow the following documentation standards:
 
 1. Use Markdown: Write documentation using Markdown syntax for easy readability and portability.
