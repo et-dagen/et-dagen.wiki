@@ -19,10 +19,10 @@ All methods with the exception of GET is restricted to system administrators.
 ## Company
 ```ts
 interface Company {
-logo: string
-name: string
-type: 'main-partner' | 'partner¨' | 'sponsor'
-website: string
+  logo: string
+  name: string
+  type: 'main-partner' | 'partner¨' | 'sponsor'
+  website: string
 }
 ```
 
