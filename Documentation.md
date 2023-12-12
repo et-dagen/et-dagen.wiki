@@ -15,7 +15,7 @@ All methods with the exception of GET is restricted to system administrators.
 
 ## /api/user
 
-# Database Models
+# Models
 ## Company
 ```ts
 {
