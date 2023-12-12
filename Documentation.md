@@ -65,7 +65,7 @@ All methods with the exception of GET is restricted to system administrators.
 ```ts
 {
   currentYear: number, // Ranging 1 to 5
-  studyProgramme: string,
+  studyProgram: string,
   updated: number, // UNIX timestamp
   userType: undefined | 'company' | 'admin'
 }
