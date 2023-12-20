@@ -105,9 +105,6 @@ All methods with the exception of `GET` is restricted to system administrators.
 ### Event
 ```ts
 {
-  attendants: {
-    key: string // UserUID
-  },
   capacity: number, // 'null' for unlimited capacity
   companyUID: string,
   date: {
