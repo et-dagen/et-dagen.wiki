@@ -105,7 +105,8 @@ All methods with the exception of `GET` is restricted to system administrators.
 ### Event
 ```ts
 {
-  capacity: number, // 'null' for unlimited capacity
+  limitedCapacity: bool
+  capacity: number, // null if limitedCapacity is false
   companyUID: string,
   date: {
     end: string, // ISO 8601
@@ -117,7 +118,7 @@ All methods with the exception of `GET` is restricted to system administrators.
     name: string // Place name or address
   },
   title: string,
-  type: string // 'presentation' | 'dinner' | 'other'
+  eventType: string // 'presentation' | 'dinner' | 'other'
 }
 ```
 
