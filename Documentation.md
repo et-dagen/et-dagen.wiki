@@ -108,7 +108,7 @@ All methods with the exception of `GET` is restricted to system administrators.
   attendants: {
     key: string // UserUID
   },
-  capacity: string, // 'null' for unlimited capacity
+  capacity: number, // 'null' for unlimited capacity
   companyUID: string,
   date: {
     end: string, // ISO 8601
@@ -117,9 +117,10 @@ All methods with the exception of `GET` is restricted to system administrators.
   description: string,
   location: {
     map: string, // URL to Mazemap or Google Maps
-    name: string
+    name: string // Place name or address
   },
-  title: string
+  title: string,
+  type: string // 'presentation' | 'dinner' | 'other'
 }
 ```
 
