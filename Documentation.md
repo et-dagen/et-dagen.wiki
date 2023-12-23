@@ -81,7 +81,19 @@ All methods with the exception of `GET` is restricted to system administrators.
 ## /api/user
 
 
+## /api/job
 
+- `GET /api/job` fetches jobs from the database. Add `jobUID` as a query param to specify a job, otherwise all jobs will be fetched.
+- `POST /api/job` creates a new job in the database. Only admins and company admins (companyUID matches that of the user) can create new jobs. The endpoint takes a body of the format
+```ts
+{
+  companyUID: string
+  title: string
+  description: string
+  deadline: string // iso 8601
+}
+```
+- `PUT /api/job` modifies a job in the db. The same restrictions as the POST endpoint apply. The body accepts the same keys as the POST request, but you only need to include those that you wish to update. Setting a key value to _null_ will return an error. In addition the body accepts an extra key `jobUID` which is the job to be modified.
 
 
 # Models
