@@ -68,10 +68,20 @@ The endpoints for creating and deleting codes are only available to system admin
 
 
 ## /api/company
-The `/api/company` endpoint serves the purpose of handling administration of companies. In addition, the universally available `GET` method, allows a visitor to fetch all companies who either is a partner or sponsor of E&T-dagene.
 
-All methods with the exception of `GET` is restricted to system administrators.
-
+- `GET /api/company` returns all companies from the database. If the query parameter `companyUID` is set it will return only the specified company.
+- `POST /api/company` is only accessible by administrators and creates a new company in the database. It accepts a body of the format:
+```ts
+{
+   description?: string
+   logo?: string
+   name: string
+   type: 'partner' | 'sponsor' | 'mainPartner'
+   webpage: string
+}
+```
+- `PUT /api/company` updates a specified company in the database. The endpoint is accessible by administrators and company administrators (that is a user with type _company_ and with _companyUID_ set to the company that is to be modified). The endpoint accepts the same body as `POST /api/company` with one addition; the `companyUID` key specifies which company to modify.
+- `DELETE /api/company` is only accessible by administrators and deletes a company from the database. The `companyUID` key of the request body specified which company to delete.
 
 
 ## /api/event
