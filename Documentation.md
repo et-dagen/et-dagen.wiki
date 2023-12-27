@@ -86,7 +86,35 @@ The endpoints for creating and deleting codes are only available to system admin
 
 ## /api/event
 
+- `POST /api/event` creates a new event in the database. Admins and company users are the only ones who can create new events (company can only create events for their own company). The request body has the format
+```ts
+{
+  limitedCapacity: bool
+  capacity: number // null if limitedCapacity is false
+  companyUID: string
+  date: {
+    end: string // ISO 8601
+    start: string // ISO 8601
+  },
+  description: string
+  location: {
+    map: string // URL to Mazemap or Google Maps
+    name: string // Place name or address
+  },
+  title: string
+  eventType: string // 'presentation' | 'dinner' | 'other'
+}
+```
 
+- `DELETE /api/event` deletes an existing event in the database. Admins can delete any event, and company users can delete their own events. The body has format 
+```ts
+{
+  eventUID: string
+  companyUID: string // companyUID of the event, not the user
+}
+```
+
+- `PUT /api/event` overwrites an existing event, and is used for updating the information of a given event. The endpoint uses the same rules as the POST request endpoint, except the body also contains the eventUID (which is a string). Since the PUT request completely overwrites an event, any data that is _null_ or _undefined_ will be removed in the database; to prevent this, there will be thrown an error if there is any undefined data.
 
 ## /api/user
 
