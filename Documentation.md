@@ -24,7 +24,7 @@ pnpm install
 
 
 ## Setting up environments
-Create a `.env` and a `firebase-admin.key.json` file in the project root by copying the .env.example and firebase-admin.key.json.example files:
+Create a `.env` and `.env.development` file in the project root by copying the .env.example and file:
 
 ```bash
 cp .env.example .env
