@@ -28,12 +28,12 @@ Create a `.env` and a `firebase-admin.key.json` file in the project root by copy
 
 ```bash
 cp .env.example .env
-cp firebase-admin.key.json.example firebase-admin.key.json
+cp .env.example .env.development
 ```
 
-Replace `xxxxx` in the `.env` file with the correct database value.
+Replace `xxxxx` in the `.env*` file with the correct database value.
 
-Add missing environment variables to the `.env` file and Firebase admin SDK credentials, provided by the project manager.
+Add missing environment variables to the `.env*` file and Firebase admin SDK credentials, provided by the project manager.
 
 
 
@@ -47,7 +47,7 @@ pnpm dev
 
 
 ## Deployment
-_**COMMING SOON!** Automatic deployment to Digital Ocean app when merging into `main` branch._
+Automatic deployment to [Digital Ocean App Platform](https://docs.digitalocean.com/products/app-platform/) when merging into `main` branch. Admin control for website must be managed by Head of IT. However, the App Platform allows for minimal overhead for team.
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
 
