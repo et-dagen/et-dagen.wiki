@@ -1,0 +1,5 @@
+- Development
+  - Architecture
+  - Routing
+  - Data Fetching
+  - Components
