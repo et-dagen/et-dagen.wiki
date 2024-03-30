@@ -201,3 +201,27 @@ The endpoints for creating and deleting codes are only available to system admin
   userType: undefined | 'company' | 'admin'
 }
 ```
+
+# Internationalisation
+
+Our project utilised i18n for translation of content on the website. These languages, or locales, are located in the `locales/` directory. Here, files are named after their language code and country code (separated by hyphon). An example will be `en-US.json` for US English.
+
+When using `i18n` in templates, we utilise the imported function `t()` where you pass in a string, which will map to the corresponding translation/language in your json file. An example is shown below.
+
+## Example of usage of `t()` in template
+```json
+// locales/en-US.json
+index: {
+  banner: {
+    title: "Hello World!"
+  }
+}
+```
+
+```vue
+<template>
+  {{ $t('index.banner.title') }} // renders "Hello World!" for english locales.
+</template>
+```
+
+**NB!** Note that when the string passed to the `t()` does not correspond to a route in the current language's json file, the output will be the literal string passed to the function.
