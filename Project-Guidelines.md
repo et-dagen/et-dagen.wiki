@@ -1,12 +1,8 @@
-# Guidelines
+# Development
 
 
 
-## Development
-
-
-
-### Issues
+## Issues
 
 Issues should be created for all new features and bugs. The issue should be assigned to the person who will be working on it. The issue should be labeled with the appropriate label(s).
 
@@ -21,7 +17,7 @@ When the pull request is approved, merge it into the `main` branch and close the
 
 
 
-### Branches
+## Branches
 
 _NB! All branches created working on issues should be branched off of `dev`._
 
@@ -37,7 +33,7 @@ The project uses the following branch naming conventions:
 
 
 
-### Commits
+## Commits
 
 - See [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0-beta.4/#summary) conventions for commit messages.
 
@@ -46,13 +42,13 @@ The project uses the following branch naming conventions:
 
 
 
-### Pull requests
+## Pull requests
 
 - Pull requests should be created for all new features and bugs. The pull request should be assigned to the person who should review it. The pull request should be labeled with the appropriate label(s).
 
 
 
-## Wiki Documentation
+# Wiki Documentation
 To maintain consistency and ease of understanding, we follow the following documentation standards:
 
 1. Use Markdown: Write documentation using Markdown syntax for easy readability and portability.
