@@ -225,3 +225,5 @@ index: {
 ```
 
 **NB!** Note that when the string passed to the `t()` does not correspond to a route in the current language's json file, the output will be the literal string passed to the function.
+
+In addition, it is wise to structure the json files in a logical manner. To some extent, this has been attempted by mimicing the hierarchy of the pages for the website. Therefore, the "main children" of the object will be the primary routes found directly in `pages/`, and the child is then further divided down into different subroutes and/or categories depending on the usage case.
