@@ -147,7 +147,7 @@ The endpoints for creating and deleting codes are only available to system admin
   logo: string,
   name: string,
   type: 'main-partner' | 'partner' | 'sponsor',
-  website: string,
+  website: string
 }
 ```
 
@@ -155,8 +155,7 @@ The endpoints for creating and deleting codes are only available to system admin
 ### Event
 ```ts
 {
-  limitedCapacity: bool
-  capacity: number, // null if limitedCapacity is false
+  capacity: number | null,
   companyUID: string,
   date: {
     end: string, // ISO 8601
@@ -167,8 +166,7 @@ The endpoints for creating and deleting codes are only available to system admin
     map: string, // URL to Mazemap or Google Maps
     name: string // Place name or address
   },
-  title: string,
-  eventType: string // 'presentation' | 'dinner' | 'other'
+  title: string
 }
 ```
 
