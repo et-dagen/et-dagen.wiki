@@ -209,11 +209,11 @@ Our project utilised i18n for translation of content on the website. These langu
 When using `i18n` in templates, we utilise the imported function `t()` where you pass in a string, which will map to the corresponding translation/language in your json file. An example is shown below.
 
 ## Example of usage of `t()` in template
-```json
+```jsonc
 // locales/en-US.json
 index: {
   banner: {
-    title: "Hello World!"
+    title: "Hello World!",
   }
 }
 ```
