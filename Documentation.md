@@ -61,7 +61,7 @@ const { isValid } = data
 ```
 
 #### Expected reply
-The endpoint replies with a JSON object containing a single attribute `isValid` of type `Boolean`.
+The endpoint replies with a JSON object containing a single attribute `isValid` of type `boolean`.
 ```ts
 interface Response {
   isValid: boolean;
