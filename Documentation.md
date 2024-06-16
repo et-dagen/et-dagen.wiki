@@ -11,9 +11,8 @@ The endpoints for creating and deleting codes are only available to system admin
 ### GET /api/code
 The `GET` endpoint is used for fetching all company registration codes registered in the database.
 #### Usage
-##### useFetch
 ```ts
-  const { data: codes } = await useFetch('/api/code')
+const { data: codes } = await useFetch('/api/code')
 ```
 
 #### Expected reply
@@ -33,7 +32,6 @@ The `GET` endpoint is used for fetching all company registration codes registere
 ### POST /api/code
 The `POST` endpoint is made for creating registration codes for a given company by passing in the companyUID as a query parameter.
 #### Usage
-##### $fetch
 ```ts
 await $fetch('/api/code', {
   method: 'POST',
