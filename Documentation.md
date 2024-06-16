@@ -77,7 +77,7 @@ interface Response {
 ```
 
 
-## /api/company
+## `/api/company`
 ### `GET /api/company`
 `GET /api/company` returns all companies from the database. If the query parameter `companyUID` is set it will return only the specified company.
 #### Usage
@@ -195,10 +195,10 @@ await $fetch('/api/company', {
 
 - `PUT /api/event` overwrites an existing event, and is used for updating the information of a given event. The endpoint uses the same rules as the POST request endpoint, except the body also contains the eventUID (which is a string). Since the PUT request completely overwrites an event, any data that is _null_ or _undefined_ will be removed in the database; to prevent this, there will be thrown an error if there is any undefined data.
 
-## /api/user
+## `/api/user`
 
 
-## /api/job
+## `/api/job`
 
 - `GET /api/job` fetches jobs from the database. Add `jobUID` as a query param to specify a job, otherwise all jobs will be fetched.
 - `POST /api/job` creates a new job in the database. Only admins and company admins (companyUID matches that of the user) can create new jobs. The endpoint takes a body of the format
