@@ -124,7 +124,7 @@ interface Body {
 }
 ```
 
-#### Excepted reply
+#### Response
 Upon successfully posting a new company to the firebase database, the endpoint replies with a JSON object with a lonely attribute `companyUID` holding the new firebase entry key corresponding to the company.
 ```ts
 interface Response {
