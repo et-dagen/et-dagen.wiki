@@ -95,7 +95,6 @@ interface Response {
 }
 ```
 
-##### Example
 ```ts
 {
   ...
