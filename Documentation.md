@@ -48,11 +48,22 @@ await $fetch('/api/code/companyUID', { method: 'POST' })
 #### Expected reply
 HTTPS Status: `201`
 
-### `GET` /api/code/:companyUID
-The `GET` companyUID endpoint is for validating a company registration code in order to proceed with company user registration.
+### `GET` /api/code/:code
+The `GET` code endpoint is for validating a company registration code in order to proceed with company user registration.
 #### Usage
+When using this endpoint, we pass a code of type `string` as a query parameter to the endpoint
 ```ts
 const { isValid } = await $fetch(`/api/code/${registrationCode}`)
+```
+or
+```ts
+// Assuming the the variable is `code` instead of `registrationCode`
+const { isValid } = await $fetch('/api/code/', {
+  method: 'GET',
+  query: {
+    code,
+  },
+})
 ```
 or
 ```ts
