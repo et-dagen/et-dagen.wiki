@@ -114,13 +114,23 @@ The `POST /api/company` endpoint is only accessible by administrators and create
 #### Usage
 The endpoint accepts a body of the format:
 ```ts
-interface Body {
+interface CompanyState {
    description?: string
    logo?: string
    name: string
    type: 'main-partner' | 'partner' | 'sponsor'
    webpage: string
 }
+```
+```ts
+let state: CompanyState;
+...
+// populate state attributes with values
+...
+await $fetch('/api/company', {
+  method: 'POST',
+  body: state,
+})
 ```
 
 #### Response
@@ -131,11 +141,29 @@ interface Response {
 }
 ```
 
-- `PUT /api/company` updates a specified company in the database. The endpoint is accessible by administrators and company administrators (that is a user with type _company_ and with _companyUID_ set to the company that is to be modified). The endpoint accepts the same body as `POST /api/company` with one addition; the `companyUID` key specifies which company to modify.
-- `DELETE /api/company` is only accessible by administrators and deletes a company from the database. The `companyUID` key of the request body specified which company to delete.
+### `PUT /api/company`
+The `PUT /api/company` endpoint updates a specified company in the database. The endpoint is accessible by administrators and company administrators (that is a user with type _company_ and with _companyUID_ set to the company that is to be modified). 
+
+#### Usage
+The endpoint accepts the same body as `POST /api/company` with one addition; the `companyUID` key specifies which company to modify.
+
+### `DELETE /api/company`
+The `DELETE /api/company` endpoint is only accessible by administrators and deletes a company from the database. The `companyUID` key of the request body specified which company to delete.
+
+#### Usage
+```ts
+let uid: string;
+...
+await $fetch('/api/company', {
+  method: 'DELETE',
+  body: {
+    companyUID: uid,
+  },
+})
+```
 
 
-## /api/event
+## `/api/event`
 
 - `POST /api/event` creates a new event in the database. Admins and company users are the only ones who can create new events (company can only create events for their own company). The request body has the format
 ```ts
