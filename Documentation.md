@@ -76,6 +76,12 @@ interface Response {
 }
 ```
 
+```ts
+{
+  isValid: true,
+}
+```
+
 
 ## `/api/company`
 ### `GET /api/company`
@@ -141,11 +147,20 @@ interface Response {
 }
 ```
 
+```ts
+{
+  companyUID: 'firebaseEntryKey'
+}
+```
+
 ### `PUT /api/company`
 The `PUT` endpoint updates a specified company in the database. The endpoint is accessible by administrators and company administrators (that is a user with type _company_ and with _companyUID_ set to the company that is to be modified). 
 
 #### Usage
 The endpoint accepts the same body as `POST /api/company` with one addition; the `companyUID` key specifies which company to modify.
+
+#### Response
+HTTP Status: `204`
 
 ### `DELETE /api/company`
 The `DELETE` endpoint is only accessible by administrators and deletes a company from the database. The `companyUID` key of the request body specified which company to delete.
@@ -161,6 +176,9 @@ await $fetch('/api/company', {
   },
 })
 ```
+
+#### Response
+HTTP Status: `204`
 
 
 ## `/api/event`
