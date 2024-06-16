@@ -8,7 +8,7 @@ The `/api/code` API endpoint has the purpose of handling unique codes that conne
 
 The endpoints for creating and deleting codes are only available to system administrators.
 
-### GET /api/code
+### `GET` /api/code
 The `GET` endpoint is used for fetching all company registration codes registered in the database.
 #### Usage
 ```ts
@@ -29,7 +29,7 @@ const { data: codes } = await useFetch('/api/code')
 }
 ```
 
-### POST /api/code
+### `POST` /api/code
 The `POST` endpoint is made for creating registration codes for a given company by passing in the companyUID as a query parameter.
 #### Usage
 ```ts
