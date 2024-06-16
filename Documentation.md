@@ -180,6 +180,98 @@ await $fetch('/api/company', {
 #### Response
 HTTP Status: `204`
 
+### Fetching company events
+The `GET` endpoint `/api/company/events/:companyUID` takes in the query parameter `companyUID`, and returns all events hosted by the respective company. The endpoint requires a minimum privilege level of `company`, meaning `basic` users do not have access to use the endpoint.
+
+_**NB!** Using the endpoint as a `company` user will only fetch events hosted by your company. However, `admin` users may receive all events across all companies._
+
+#### Usage
+```ts
+const useAuth = useAuthStore()
+const { data: events } = await useFetch('/api/company/events', {
+  query: {
+    companyUID: useAuth.user?.companyUID,
+  },
+})
+```
+or
+```ts
+const { data: events } = await useFetch(`/api/company/events/${useAuth.user?.companyUID}`)
+```
+
+#### Response
+The endpoint will respond with a JSON object with entries of type `Event`.
+
+```ts
+type programmeYear = 1 | 2 | 3 | 4 | 5;
+
+interface Event {
+  attendants: {
+    [key: string]: string; // key: string, value: userUID
+  }
+  capacity: number | null;
+  companyUID: string;
+  date: {
+    end: string; // ISO 8601
+    start: string; // ISO 8601
+  }
+  description: string;
+  location: {
+    map: string;
+    name: string;
+  },
+  registration: {
+    end: string; // ISO 8601
+    requirements: {
+      programmes: string[];
+      years: programmeYear[];
+    }
+    start: string; // ISO 8601
+  }
+  title: string;
+}
+```
+
+```ts
+{
+  ...
+  "firebaseEntryKey": {
+    "attendants": {
+      ...
+      "firebaseEntryKey": "firebaseUserUID"
+      ...
+    },
+    "capacity": 100,
+    "companyUID": "CompanyUID",
+    "date": {
+      "end": "1970-01-02T12:00",
+      "start": "1970-01-01T12:00"
+    },
+    "description": "Event description.",
+    "location": {
+      "map": "https://www.linktomap.com",
+      "name": "Location Name"
+    },
+    "registration": {
+      "end": "1970-01-01T11:30",
+      "requirements": {
+        "programmes": [
+          "Elektronisk systemdesign og innovasjon, Master 5 år",
+          "Kybernetikk og robotikk, Master 5 år"
+        ],
+        "years": [
+          2,
+          3
+        ]
+      },
+      "start": "1970-01-01T00:00"
+    },
+    "title": "Event Name"
+  }
+  ...
+}
+```
+
 
 ## Events `/api/event`
 
@@ -245,25 +337,6 @@ HTTP Status: `204`
   name: string,
   type: 'main-partner' | 'partner' | 'sponsor',
   website: string
-}
-```
-
-
-### Event
-```ts
-{
-  capacity: number | null,
-  companyUID: string,
-  date: {
-    end: string, // ISO 8601
-    start: string // ISO 8601
-  },
-  description: string,
-  location: {
-    map: string, // URL to Mazemap or Google Maps
-    name: string // Place name or address
-  },
-  title: string
 }
 ```
 
