@@ -73,7 +73,7 @@ pnpm install
 
 
 
-#### Setting up environments
+### Setting up environments
 Create a `.env` and `.env.development` file in the project root by copying the .env.example and file:
 
 ```bash
