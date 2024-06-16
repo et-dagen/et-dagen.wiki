@@ -154,13 +154,15 @@ interface Response {
 ```
 
 ### `PUT /api/company`
-The `PUT` endpoint updates a specified company in the database. The endpoint is accessible by administrators and company administrators (that is a user with type _company_ and with _companyUID_ set to the company that is to be modified). 
+The `PUT` endpoint updates a specified company in the database. The endpoint is accessible by administrators and company administrators (that is a user with type `company` and with `companyUID` set to the company that is to be modified). 
 
 #### Usage
 The endpoint accepts the same body as `POST /api/company` with one addition; the `companyUID` key specifies which company to modify.
 
 #### Response
-HTTP Status: `204`
+* Insufficient user privileges: HTTP Status `401`
+* Company not found: HTTP Status `404`
+* Company update successful: HTTP Status `204`
 
 ### `DELETE /api/company`
 The `DELETE` endpoint is only accessible by administrators and deletes a company from the database. The `companyUID` key of the request body specified which company to delete.
@@ -178,12 +180,13 @@ await $fetch('/api/company', {
 ```
 
 #### Response
-HTTP Status: `204`
+* Insufficient user privileges: HTTP Status `401`
+* Deletion successful: HTTP Status `204`
 
 ### Fetching company events
 The `GET` endpoint `/api/company/events/:companyUID` takes in the query parameter `companyUID`, and returns all events hosted by the respective company. The endpoint requires a minimum privilege level of `company`, meaning `basic` users do not have access to use the endpoint.
 
-_**NB!** Using the endpoint as a `company` user will only fetch events hosted by your company. However, `admin` users may receive all events across all companies._
+_**NB!** Using the endpoint as a_ `company` _user will only fetch events hosted by your company. However, _`admin` _users may receive all events across all companies._
 
 #### Usage
 ```ts
@@ -256,8 +259,10 @@ interface Event {
       "end": "1970-01-01T11:30",
       "requirements": {
         "programmes": [
+          ...
           "Elektronisk systemdesign og innovasjon, Master 5 år",
           "Kybernetikk og robotikk, Master 5 år"
+          ...
         ],
         "years": [
           2,
@@ -275,35 +280,63 @@ interface Event {
 
 ## Events `/api/event`
 
-- `POST /api/event` creates a new event in the database. Admins and company users are the only ones who can create new events (company can only create events for their own company). The request body has the format
+### `GET /api/event`
+The `GET` endpoint `/api/event` allows a user to fetch information for a given `eventUID` which is passed to the endpoint as a query parameter. If no parameter is passed, the endpoint will return all events.
+
+#### Usage
 ```ts
-{
-  limitedCapacity: bool
-  capacity: number // null if limitedCapacity is false
-  companyUID: string
-  date: {
-    end: string // ISO 8601
-    start: string // ISO 8601
-  },
-  description: string
-  location: {
-    map: string // URL to Mazemap or Google Maps
-    name: string // Place name or address
-  },
-  title: string
-  eventType: string // 'presentation' | 'dinner' | 'other'
+const { data: allEvents } = await useFetch('/api/event')
+const { data: specificEvent } = await useFetch(`/api/event/${eventUID}`)
+```
+or
+```ts
+let eventUid: string;
+...
+const allEvents = await $fetch('/api/event')
+
+const specificEvent = await $fetch('/api/event', {
+  query: { eventUID: eventUid },
+})
+```
+
+#### Response
+The response of the endpoint will be equivalent of the response provided in the [Fetching company events](#fetching-company-events) section.
+
+### `POST /api/event`
+The `POST` endpoint `/api/event` creates a new event in the database. Admins and company users are the only ones who can create new events (company can only create events for their own company). The endpoint takes in a request body of type Event as disclosed in [Fetching company events](#fetching-company-events).
+
+### `DELETE /api/event`
+The `DELETE` endpoint `/api/event` deletes an existing event in the database. Admins can delete any event, and company users can delete their own events. Users with `company` privileges are only able to delete events hosted by their own company. Users with `admin` privileges however, may delete any event independent of host.
+ 
+#### Usage
+The endpoint takes on a request body with format:
+```ts
+interface Body {
+  eventUID: string;
+  companyUID: string;
 }
 ```
 
-- `DELETE /api/event` deletes an existing event in the database. Admins can delete any event, and company users can delete their own events. The body has format 
 ```ts
-{
-  eventUID: string
-  companyUID: string // companyUID of the event, not the user
-}
+let eventUid: string;
+let userUid: string;
+...
+await $fetch('/api/event/register', {
+  method: 'DELETE',
+  body: {
+    eventUID: eventUid,
+    userUID,
+  },
+})
 ```
 
-- `PUT /api/event` overwrites an existing event, and is used for updating the information of a given event. The endpoint uses the same rules as the POST request endpoint, except the body also contains the eventUID (which is a string). Since the PUT request completely overwrites an event, any data that is _null_ or _undefined_ will be removed in the database; to prevent this, there will be thrown an error if there is any undefined data.
+#### Response
+* Insufficient user privileges: HTTP Status `401`
+* Cannot delete event hosted by another company: HTTP Status `401`
+* Deletion successful: HTTP Status `204`
+
+### `PUT /api/event`
+The `PUT` endpoint `/api/event` overwrites an existing event, and is used for updating the information of a given event. The endpoint uses the same rules as the POST request endpoint, except the body also contains the eventUID (which is a string). Since the PUT request completely overwrites an event, any data that is _null_ or _undefined_ will be removed in the database; to prevent this, there will be thrown an error if there is any undefined data.
 
 ## Users `/api/user`
 
