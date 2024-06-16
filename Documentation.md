@@ -109,7 +109,7 @@ interface Response {
 ```
 
 ### `POST /api/company`
-The `POST /api/company` endpoint is only accessible by administrators and creates a new company in the database.
+The `POST` endpoint is only accessible by administrators and creates a new company in the database.
 
 #### Usage
 The endpoint accepts a body of the format:
@@ -142,13 +142,13 @@ interface Response {
 ```
 
 ### `PUT /api/company`
-The `PUT /api/company` endpoint updates a specified company in the database. The endpoint is accessible by administrators and company administrators (that is a user with type _company_ and with _companyUID_ set to the company that is to be modified). 
+The `PUT` endpoint updates a specified company in the database. The endpoint is accessible by administrators and company administrators (that is a user with type _company_ and with _companyUID_ set to the company that is to be modified). 
 
 #### Usage
 The endpoint accepts the same body as `POST /api/company` with one addition; the `companyUID` key specifies which company to modify.
 
 ### `DELETE /api/company`
-The `DELETE /api/company` endpoint is only accessible by administrators and deletes a company from the database. The `companyUID` key of the request body specified which company to delete.
+The `DELETE` endpoint is only accessible by administrators and deletes a company from the database. The `companyUID` key of the request body specified which company to delete.
 
 #### Usage
 ```ts
