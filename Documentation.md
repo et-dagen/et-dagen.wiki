@@ -46,7 +46,7 @@ await $fetch('/api/code/companyUID', { method: 'POST' })
 #### Response
 HTTPS Status: `201`
 
-### Validating company registration codes
+### Registration code validation
 The `GET` code endpoint `/api/code/:code` is for validating a company registration code in order to proceed with company user registration.
 #### Usage
 When using this endpoint, we pass a code of type `string` as a query parameter to the endpoint.
