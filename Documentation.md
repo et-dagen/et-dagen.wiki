@@ -49,7 +49,12 @@ HTTPS Status: `201`
 ### `GET /api/code/:code`
 The `GET` code endpoint is for validating a company registration code in order to proceed with company user registration.
 #### Usage
-When using this endpoint, we pass a code of type `string` as a query parameter to the endpoint
+When using this endpoint, we pass a code of type `string` as a query parameter to the endpoint.
+```ts
+const { data } = await useFetch(`/api/code/${registrationCode}`)
+const { isValid } = data
+```
+or
 ```ts
 const { isValid } = await $fetch(`/api/code/${registrationCode}`)
 ```
@@ -61,11 +66,6 @@ const { isValid } = await $fetch('/api/code', {
     code,
   },
 })
-```
-or
-```ts
-const { data } = await useFetch(`/api/code/${registrationCode}`)
-const { isValid } = data
 ```
 
 #### Expected reply
