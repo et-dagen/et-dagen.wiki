@@ -19,12 +19,10 @@ const { data: codes } = await useFetch('/api/code')
 ```ts
 {
   ...
-  {
-    "firebaseEntryKey": {
-      "code": "name-of-company-hash",
-      "companyUID": "companyUID"
-    },
-  }
+  "firebaseEntryKey": {
+    "code": "name-of-company-hash",
+    "companyUID": "companyUID"
+  },
   ...
 }
 ```
@@ -58,8 +56,8 @@ const { isValid } = await $fetch(`/api/code/${registrationCode}`)
 or
 ```ts
 // Assuming the the variable is `code` instead of `registrationCode`
-const { isValid } = await $fetch('/api/code/', {
-  method: 'GET',
+const { isValid } = await $fetch('/api/code', {
+  method: 'GET', // can be omitted
   query: {
     code,
   },
@@ -81,18 +79,60 @@ interface Response {
 
 
 ## /api/company
+### `GET` /api/company
+`GET /api/company` returns all companies from the database. If the query parameter `companyUID` is set it will return only the specified company.
+#### Usage
+```ts
+const { data: companies } = await useFetch('/api/company') // renaming response data to `companies`
+```
 
-- `GET /api/company` returns all companies from the database. If the query parameter `companyUID` is set it will return only the specified company.
-- `POST /api/company` is only accessible by administrators and creates a new company in the database. It accepts a body of the format:
+#### Expected reply
+```ts
+interface Response {
+  logo: string;
+  name: string;
+  type: 'main-partner' | 'partner' | 'sponsor';
+  webpage: string;
+}
+```
+
+##### Example
 ```ts
 {
+  ...
+  "firebaseEntryKey": {
+    "logo": "https://storage.googleapis.com/firebase-project.appspot.com/companies/companyUID/image_name.png",
+    "name": "Company Name",
+    "type": "Company Type",
+    "webpage": "https://www.website.com/"
+  },
+  ...
+}
+```
+
+### `POST` /api/company
+The `POST /api/company` endpoint is only accessible by administrators and creates a new company in the database.
+
+#### Usage
+The endpoint accepts a body of the format:
+```ts
+interface Body {
    description?: string
    logo?: string
    name: string
-   type: 'partner' | 'sponsor' | 'mainPartner'
+   type: 'main-partner' | 'partner' | 'sponsor'
    webpage: string
 }
 ```
+
+#### Excepted reply
+Upon successfully posting a new company to the firebase database, the endpoint replies with a JSON object with a lonely attribute `companyUID` holding the new firebase entry key corresponding to the company.
+```ts
+interface Response {
+  companyUID: string;
+}
+```
+
 - `PUT /api/company` updates a specified company in the database. The endpoint is accessible by administrators and company administrators (that is a user with type _company_ and with _companyUID_ set to the company that is to be modified). The endpoint accepts the same body as `POST /api/company` with one addition; the `companyUID` key specifies which company to modify.
 - `DELETE /api/company` is only accessible by administrators and deletes a company from the database. The `companyUID` key of the request body specified which company to delete.
 
