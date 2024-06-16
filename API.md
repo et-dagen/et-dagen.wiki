@@ -1,21 +1,20 @@
-# API
 The etdagen.no API enables the visitor, as well as the website administrators to access information about events, companies and more. Administrators will also have the ability of modifying user data, event details and company descriptions.
 
 
 
-## Company User Registration
+# Company User Registration
 The `/api/code` API endpoint has the purpose of handling unique codes that connects new users to a registered company upon registration. In the registration form, visitors are able to register their user as a company user, instead of the default user type. This requires the unique code that must be supplied by a website administrator. When a correct company code is entered, the API automatically associates the user with it's company.
 
 The endpoints for creating and deleting codes are only available to system administrators.
 
-### `GET /api/code`
+## `GET /api/code`
 The `GET` endpoint is used for fetching all company registration codes registered in the database.
-#### Usage
+### Usage
 ```ts
 const { data: codes } = await useFetch('/api/code')
 ```
 
-#### Response
+### Response
 ```ts
 {
   ...
@@ -27,9 +26,9 @@ const { data: codes } = await useFetch('/api/code')
 }
 ```
 
-### `POST /api/code`
+## `POST /api/code`
 The `POST` endpoint is made for creating registration codes for a given company by passing in the companyUID as a query parameter.
-#### Usage
+### Usage
 ```ts
 await $fetch('/api/code', {
   method: 'POST',
@@ -43,12 +42,12 @@ or
 await $fetch('/api/code/companyUID', { method: 'POST' })
 ```
 
-#### Response
+### Response
 HTTPS Status: `201`
 
-### Registration code validation
+## Registration code validation
 The `GET` code endpoint `/api/code/:code` is for validating a company registration code in order to proceed with company user registration.
-#### Usage
+### Usage
 When using this endpoint, we pass a code of type `string` as a query parameter to the endpoint.
 ```ts
 const { data } = await useFetch(`/api/code/${registrationCode}`)
@@ -68,7 +67,7 @@ const { isValid } = await $fetch('/api/code', {
 })
 ```
 
-#### Response
+### Response
 The endpoint replies with a JSON object containing a single attribute `isValid` of type `boolean`.
 ```ts
 interface Response {
@@ -83,15 +82,15 @@ interface Response {
 ```
 
 
-## Companies `/api/company`
-### `GET /api/company`
+# Companies `/api/company`
+## `GET /api/company`
 `GET /api/company` returns all companies from the database. If the query parameter `companyUID` is set it will return only the specified company.
-#### Usage
+### Usage
 ```ts
 const { data: companies } = await useFetch('/api/company') // renaming response data to `companies`
 ```
 
-#### Response
+### Response
 ```ts
 interface Response {
   logo: string;
@@ -114,10 +113,10 @@ interface Response {
 }
 ```
 
-### `POST /api/company`
+## `POST /api/company`
 The `POST` endpoint is only accessible by administrators and creates a new company in the database.
 
-#### Usage
+### Usage
 The endpoint accepts a body of the format:
 ```ts
 interface CompanyState {
@@ -139,7 +138,7 @@ await $fetch('/api/company', {
 })
 ```
 
-#### Response
+### Response
 Upon successfully posting a new company to the firebase database, the endpoint replies with a JSON object with a lonely attribute `companyUID` holding the new firebase entry key corresponding to the company.
 ```ts
 interface Response {
@@ -153,25 +152,25 @@ interface Response {
 }
 ```
 
-### `PUT /api/company`
+## `PUT /api/company`
 The `PUT` endpoint updates a specified company in the database. The endpoint is accessible by administrators and company administrators (that is a user with type `company` and with `companyUID` set to the company that is to be modified). 
 
-#### Usage
+### Usage
 The endpoint accepts the same body as `POST /api/company` with one addition; the `companyUID` key specifies which company to modify.
 
-#### Response
-##### Happy Path
+### Response
+#### Happy Path
 * **Company update successful:** HTTP Status `204`
 
-##### Unhappy Paths
+#### Unhappy Paths
 * **Insufficient user privileges:** HTTP Status `401`
 * **Company not found:** HTTP Status `404`
 
 
-### `DELETE /api/company`
+## `DELETE /api/company`
 The `DELETE` endpoint is only accessible by administrators and deletes a company from the database. The `companyUID` key of the request body specified which company to delete.
 
-#### Usage
+### Usage
 ```ts
 let uid: string;
 ...
@@ -183,20 +182,20 @@ await $fetch('/api/company', {
 })
 ```
 
-#### Response
-##### Happy Path
+### Response
+#### Happy Path
 * **Deletion successful:** HTTP Status `204`
 
-##### Unhappy Path
+#### Unhappy Path
 * **Insufficient user privileges:** HTTP Status `401`
 
 
-### Fetching company events
+## Fetching company events
 The `GET` endpoint `/api/company/events/:companyUID` takes in the query parameter `companyUID`, and returns all events hosted by the respective company. The endpoint requires a minimum privilege level of `company`, meaning `basic` users do not have access to use the endpoint.
 
 _**NB!** Using the endpoint as a_ `company` _user will only fetch events hosted by your company. However, _`admin` _users may receive all events across all companies._
 
-#### Usage
+### Usage
 ```ts
 const useAuth = useAuthStore()
 const { data: events } = await useFetch('/api/company/events', {
@@ -210,7 +209,7 @@ or
 const { data: events } = await useFetch(`/api/company/events/${useAuth.user?.companyUID}`)
 ```
 
-#### Response
+### Response
 The endpoint will respond with a JSON object with entries of type `Event`.
 
 ```ts
@@ -286,12 +285,12 @@ interface Event {
 ```
 
 
-## Events `/api/event`
+# Events `/api/event`
 
-### `GET /api/event`
+## `GET /api/event`
 The `GET` endpoint `/api/event` allows a user to fetch information for a given `eventUID` which is passed to the endpoint as a query parameter. If no parameter is passed, the endpoint will return all events.
 
-#### Usage
+### Usage
 ```ts
 const { data: allEvents } = await useFetch('/api/event')
 const { data: specificEvent } = await useFetch(`/api/event/${eventUID}`)
@@ -307,16 +306,16 @@ const specificEvent = await $fetch('/api/event', {
 })
 ```
 
-#### Response
+### Response
 The response of the endpoint will be equivalent of the response provided in the [Fetching company events](#fetching-company-events) section.
 
-### `POST /api/event`
+## `POST /api/event`
 The `POST` endpoint `/api/event` creates a new event in the database. Admins and company users are the only ones who can create new events (company can only create events for their own company). The endpoint takes in a request body of type Event as disclosed in [Fetching company events](#fetching-company-events).
 
-### `DELETE /api/event`
+## `DELETE /api/event`
 The `DELETE` endpoint `/api/event` deletes an existing event in the database. Admins can delete any event, and company users can delete their own events. Users with `company` privileges are only able to delete events hosted by their own company. Users with `admin` privileges however, may delete any event independent of host.
  
-#### Usage
+### Usage
 The endpoint takes on a request body with format:
 ```ts
 interface Body {
@@ -338,22 +337,22 @@ await $fetch('/api/event/register', {
 })
 ```
 
-#### Response
-##### Happy Path
+### Response
+#### Happy Path
 * **Deletion successful:** HTTP Status `204`
 
-##### Unhappy Path
+#### Unhappy Path
 * **Insufficient user privileges:** HTTP Status `401`
 * **Cannot delete event hosted by another company:** HTTP Status `401`
 
 
-### `PUT /api/event`
+## `PUT /api/event`
 The `PUT` endpoint `/api/event` overwrites an existing event, and is used for updating the information of a given event. The endpoint uses the same rules as the POST request endpoint, except the body also contains the eventUID (which is a string). Since the PUT request completely overwrites an event, any data that is _null_ or _undefined_ will be removed in the database; to prevent this, there will be thrown an error if there is any undefined data.
 
-## Users `/api/user`
+# Users `/api/user`
 
 
-## Jobs `/api/job`
+# Jobs `/api/job`
 
 - `GET /api/job` fetches jobs from the database. Add `jobUID` as a query param to specify a job, otherwise all jobs will be fetched.
 - `POST /api/job` creates a new job in the database. Only admins and company admins (companyUID matches that of the user) can create new jobs. The endpoint takes a body of the format
@@ -371,7 +370,7 @@ The `PUT` endpoint `/api/event` overwrites an existing event, and is used for up
 # Models
 
 
-## Database
+# Database
 
 
 
