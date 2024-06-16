@@ -15,7 +15,7 @@ The `GET` endpoint is used for fetching all company registration codes registere
 const { data: codes } = await useFetch('/api/code')
 ```
 
-#### Expected reply
+#### Response
 ```ts
 {
   ...
@@ -43,7 +43,7 @@ or
 await $fetch('/api/code/companyUID', { method: 'POST' })
 ```
 
-#### Expected reply
+#### Response
 HTTPS Status: `201`
 
 ### `GET /api/code/:code`
@@ -68,7 +68,7 @@ const { isValid } = await $fetch('/api/code', {
 })
 ```
 
-#### Expected reply
+#### Response
 The endpoint replies with a JSON object containing a single attribute `isValid` of type `boolean`.
 ```ts
 interface Response {
@@ -85,7 +85,7 @@ interface Response {
 const { data: companies } = await useFetch('/api/company') // renaming response data to `companies`
 ```
 
-#### Expected reply
+#### Response
 ```ts
 interface Response {
   logo: string;
