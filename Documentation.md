@@ -57,7 +57,6 @@ or
 ```ts
 // Assuming the the variable is `code` instead of `registrationCode`
 const { isValid } = await $fetch('/api/code', {
-  method: 'GET', // can be omitted
   query: {
     code,
   },
