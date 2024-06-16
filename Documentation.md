@@ -8,7 +8,7 @@ The `/api/code` API endpoint has the purpose of handling unique codes that conne
 
 The endpoints for creating and deleting codes are only available to system administrators.
 
-### `GET` /api/code
+### `GET /api/code`
 The `GET` endpoint is used for fetching all company registration codes registered in the database.
 #### Usage
 ```ts
@@ -27,7 +27,7 @@ const { data: codes } = await useFetch('/api/code')
 }
 ```
 
-### `POST` /api/code
+### `POST /api/code`
 The `POST` endpoint is made for creating registration codes for a given company by passing in the companyUID as a query parameter.
 #### Usage
 ```ts
@@ -46,7 +46,7 @@ await $fetch('/api/code/companyUID', { method: 'POST' })
 #### Expected reply
 HTTPS Status: `201`
 
-### `GET` /api/code/:code
+### `GET /api/code/:code`
 The `GET` code endpoint is for validating a company registration code in order to proceed with company user registration.
 #### Usage
 When using this endpoint, we pass a code of type `string` as a query parameter to the endpoint
@@ -79,7 +79,7 @@ interface Response {
 
 
 ## /api/company
-### `GET` /api/company
+### `GET /api/company`
 `GET /api/company` returns all companies from the database. If the query parameter `companyUID` is set it will return only the specified company.
 #### Usage
 ```ts
@@ -103,14 +103,14 @@ interface Response {
   "firebaseEntryKey": {
     "logo": "https://storage.googleapis.com/firebase-project.appspot.com/companies/companyUID/image_name.png",
     "name": "Company Name",
-    "type": "Company Type",
+    "type": "partner",
     "webpage": "https://www.website.com/"
   },
   ...
 }
 ```
 
-### `POST` /api/company
+### `POST /api/company`
 The `POST /api/company` endpoint is only accessible by administrators and creates a new company in the database.
 
 #### Usage
