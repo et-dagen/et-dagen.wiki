@@ -3,7 +3,7 @@ The etdagen.no API enables the visitor, as well as the website administrators to
 
 
 
-## `/api/code`
+## Company User Registration
 The `/api/code` API endpoint has the purpose of handling unique codes that connects new users to a registered company upon registration. In the registration form, visitors are able to register their user as a company user, instead of the default user type. This requires the unique code that must be supplied by a website administrator. When a correct company code is entered, the API automatically associates the user with it's company.
 
 The endpoints for creating and deleting codes are only available to system administrators.
@@ -46,8 +46,8 @@ await $fetch('/api/code/companyUID', { method: 'POST' })
 #### Response
 HTTPS Status: `201`
 
-### `GET /api/code/:code`
-The `GET` code endpoint is for validating a company registration code in order to proceed with company user registration.
+### Validating company registration codes
+The `GET` code endpoint `/api/code/:code` is for validating a company registration code in order to proceed with company user registration.
 #### Usage
 When using this endpoint, we pass a code of type `string` as a query parameter to the endpoint.
 ```ts
