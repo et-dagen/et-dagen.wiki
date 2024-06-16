@@ -160,9 +160,13 @@ The `PUT` endpoint updates a specified company in the database. The endpoint is 
 The endpoint accepts the same body as `POST /api/company` with one addition; the `companyUID` key specifies which company to modify.
 
 #### Response
-* Insufficient user privileges: HTTP Status `401`
-* Company not found: HTTP Status `404`
-* Company update successful: HTTP Status `204`
+##### Happy Path
+* **Company update successful:** HTTP Status `204`
+
+##### Unhappy Paths
+* **Insufficient user privileges:** HTTP Status `401`
+* **Company not found:** HTTP Status `404`
+
 
 ### `DELETE /api/company`
 The `DELETE` endpoint is only accessible by administrators and deletes a company from the database. The `companyUID` key of the request body specified which company to delete.
@@ -180,8 +184,12 @@ await $fetch('/api/company', {
 ```
 
 #### Response
-* Insufficient user privileges: HTTP Status `401`
-* Deletion successful: HTTP Status `204`
+##### Happy Path
+* **Deletion successful:** HTTP Status `204`
+
+##### Unhappy Path
+* **Insufficient user privileges:** HTTP Status `401`
+
 
 ### Fetching company events
 The `GET` endpoint `/api/company/events/:companyUID` takes in the query parameter `companyUID`, and returns all events hosted by the respective company. The endpoint requires a minimum privilege level of `company`, meaning `basic` users do not have access to use the endpoint.
@@ -331,9 +339,13 @@ await $fetch('/api/event/register', {
 ```
 
 #### Response
-* Insufficient user privileges: HTTP Status `401`
-* Cannot delete event hosted by another company: HTTP Status `401`
-* Deletion successful: HTTP Status `204`
+##### Happy Path
+* **Deletion successful:** HTTP Status `204`
+
+##### Unhappy Path
+* **Insufficient user privileges:** HTTP Status `401`
+* **Cannot delete event hosted by another company:** HTTP Status `401`
+
 
 ### `PUT /api/event`
 The `PUT` endpoint `/api/event` overwrites an existing event, and is used for updating the information of a given event. The endpoint uses the same rules as the POST request endpoint, except the body also contains the eventUID (which is a string). Since the PUT request completely overwrites an event, any data that is _null_ or _undefined_ will be removed in the database; to prevent this, there will be thrown an error if there is any undefined data.
