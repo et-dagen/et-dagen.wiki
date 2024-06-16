@@ -214,7 +214,7 @@ const { data: events } = await useFetch(`/api/company/events/${useAuth.user?.com
 The endpoint will respond with a JSON object with entries of type `Event`.
 
 ```ts
-type programmeYear = 1 | 2 | 3 | 4 | 5;
+type ProgrammeYear = 1 | 2 | 3 | 4 | 5;
 
 interface Event {
   attendants: {
@@ -235,7 +235,7 @@ interface Event {
     end: string; // ISO 8601
     requirements: {
       programmes: string[];
-      years: programmeYear[];
+      years: ProgrammeYear[];
     }
     start: string; // ISO 8601
   }
