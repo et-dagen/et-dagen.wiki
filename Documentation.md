@@ -48,6 +48,26 @@ await $fetch('/api/code/companyUID', { method: 'POST' })
 #### Expected reply
 HTTPS Status: `201`
 
+### `GET` /api/code/:companyUID
+The `GET` companyUID endpoint is for validating a company registration code in order to proceed with company user registration.
+#### Usage
+```ts
+const { isValid } = await $fetch(`/api/code/${registrationCode}`)
+```
+or
+```ts
+const { data } = await useFetch(`/api/code/${registrationCode}`)
+const { isValid } = data
+```
+
+#### Expected reply
+The endpoint replies with a JSON object containing a single attribute `isValid` of type `Boolean`.
+```ts
+interface Response {
+  isValid: boolean;
+}
+```
+
 
 ## /api/company
 
