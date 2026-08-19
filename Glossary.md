@@ -6,7 +6,7 @@ words, not code.
 **E&T-dagen** — Electronics & Technology day; the career fair this site exists
 for. Sometimes written *E&T-dagene* in the plural when it runs over several days.
 
-**MTELSYS** — the Department of Electronic Systems at NTNU, where the student
+**MTELSYS** — the Electronics Systems Design programme at the Department of Electronic Systems at NTNU, where the student
 committee behind the fair sits.
 
 **Company** — an organisation taking part in the fair. Companies have events,
