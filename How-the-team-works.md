@@ -7,14 +7,30 @@
 
 ## The committee
 
-*To fill in:* what E&T-dagen's committee consists of, which groups exist
-alongside IT (marketing, corporate relations, logistics, economy), and how IT
-relates to them.
+E&T-dagene consists of several groups to divide responsibility. Those relevant to this project are:
+- IT — Development and daily drifting of [etdagene.no](https://etdagene.no)
+- Bedrift (Company) — Responsible for reaching out to companies, and serve as a communication channel between E&T-dagene and the industry.
+- Spons (Sponsors) — Similarly to _Bedrift_ this group reaches out to companies, but for event prizes and gift cards.
+- Markedsføring (Marketing) — Responsible for graphics and palettes which is used across platforms for E&T-dagen's identity.
 
 ## Who owns what
 
 *To fill in:* what the IT group is responsible for — the website, the
 documentation, deployments — and what it is not.
+
+The IT groups is responsible for daily drift and development of the fair's website.
+
+**At the time of writing (23. aug 2026)**
+
+The IT group have traditionally also been tasked with enlisting new companies on the website, and making sure information, logos, etc. are correct. This extends to company events, and maintaining whether events should be limited or not.
+
+**Ahead**
+
+In the future, a new permission system and current role definitions, this will be handed off to members of the _Bedrift_ group under what will be called _Coordinators_.
+
+**What the IT group is not**
+
+The IT-group is itself not responsible for shaping the overall visual profile of the organization. This means that the colour palette, graphics and logos are managed and decided by _Markedsføring_. However, at this time, decision on general layout and universal design have been made within the IT group. Future generations of the E&T-dagen commitee are incouraged to interweave the marketing group more into the active development process of the website, to allow for more consistent design choices of the organization across all platforms.
 
 Two things are already fixed in the repository, and are the only access facts
 that belong on a public page:
