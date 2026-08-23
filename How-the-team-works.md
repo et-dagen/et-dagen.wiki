@@ -15,9 +15,6 @@ E&T-dagene consists of several groups to divide responsibility. Those relevant t
 
 ## Who owns what
 
-*To fill in:* what the IT group is responsible for — the website, the
-documentation, deployments — and what it is not.
-
 The IT groups is responsible for daily drift and development of the fair's website.
 
 **At the time of writing (23. aug 2026)**
