@@ -30,7 +30,7 @@ In the future, a new permission system and current role definitions, this will b
 
 **What the IT group is not**
 
-The IT-group is itself not responsible for shaping the overall visual profile of the organization. This means that the colour palette, graphics and logos are managed and decided by _Markedsføring_. However, at this time, decision on general layout and universal design have been made within the IT group. Future generations of the E&T-dagen commitee are incouraged to interweave the marketing group more into the active development process of the website, to allow for more consistent design choices of the organization across all platforms.
+The IT-group is itself not responsible for shaping the overall visual profile of the organisation. This means that the colour palette, graphics and logos are managed and decided by _Markedsføring_. However, at this time, decision on general layout and universal design have been made within the IT group. Future generations of the E&T-dagen committee are encouraged to interweave the marketing group more into the active development process of the website, to allow for more consistent design choices of the organisation across all platforms.
 
 Two things are already fixed in the repository, and are the only access facts
 that belong on a public page:
