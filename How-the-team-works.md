@@ -16,7 +16,7 @@ The IT groups is responsible for daily drift and development of the fair's websi
 
 The IT group have traditionally also been tasked with enlisting new companies on the website, and making sure information, logos, etc. are correct. This extends to company events, and maintaining whether events should be limited or not.
 
->**Ahead:** In the future, a new permission system and current role definitions, this will be handed off to members of the _Bedrift_ group >under what will be called _Coordinators_.
+>**Ahead:** In the future, a new permission system and current role definitions, this will be handed off to members of the _Bedrift_ group under what will be called _Coordinators_.
 
 **What the IT group is not**
 
