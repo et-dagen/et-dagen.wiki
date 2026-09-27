@@ -60,4 +60,6 @@ broke something you did not mean to touch.
 ## 7. Merged
 
 Squash-merge into `dev`, close the issue, delete the branch. Releasing to
-production is a separate step — `dev` → `prod` — and needs a manager's approval.
+production is a separate step: a manager approves the **Promote to production**
+workflow, which moves `prod` to a commit on `dev` that CI has already tested.
+The steps are in the README, under Deployment.

@@ -28,7 +28,8 @@ that belong on a public page:
 - Write access comes from organisation membership, not per-person grants.
   Organisation members review and merge into `dev`.
 - Releasing to production additionally requires an approval from
-  [@et-dagen/managers](https://github.com/orgs/et-dagen/teams/managers).
+  [@et-dagen/managers](https://github.com/orgs/et-dagen/teams/managers), given
+  on the **Promote to production** workflow run rather than on a pull request.
 
 Anyone else is welcome to fork and open a pull request; those are labelled
 `external-contribution` automatically.
